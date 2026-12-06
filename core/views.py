@@ -77,8 +77,8 @@ def dashboard(request):
 
         weekly_summary[day_of_week]['assigned'] += 1
 
-    if chore.completed:
-        weekly_summary[day_of_week]['completed'] += 1
+        if chore.completed:
+            weekly_summary[day_of_week]['completed'] += 1
 
     current_member = Member.objects.filter(user=request.user).first()
 
@@ -96,7 +96,7 @@ def dashboard(request):
 
     condition = weather_data["weather"][0]["main"]
 
-    if condition in ['clear', 'clouds']:
+    if condition in ['Clear', 'Clouds']:
         outdoor_suitability = 'Yes'
     else:
         outdoor_suitability = 'No'
@@ -146,8 +146,12 @@ def members(request):
 @login_required
 def chores(request):
     chores = Chore.objects.all()
+
+    current_member = Member.objects.filter(user=request.user).first()
+
     context = {
         'chores': chores,
+        'current_member' : current_member,
     }
     return render(
         request,
@@ -161,7 +165,7 @@ def add_chore(request):
     current_member = Member.objects.filter(user=request.user).first()
 
     if not current_member or current_member.role != 'admin':
-        return redirect('dashboard')
+        return render(request, 'core/403.html', status=403)
     
     if request.method == 'POST':
         form = ChoreForm(request.POST)
@@ -182,7 +186,7 @@ def edit_chore(request, chore_id):
     current_member = Member.objects.filter(user=request.user).first()
 
     if not current_member or current_member.role != 'admin':
-        return redirect('dashboard')
+        return render(request, 'core/403.html', status=403)
 
     chore = Chore.objects.get(id=chore_id)
 
@@ -202,7 +206,7 @@ def delete_chore(request, chore_id):
     current_member = Member.objects.filter(user=request.user).first()
 
     if not current_member or current_member.role != 'admin':
-        return redirect('dashboard')
+        return render(request, 'core/403.html', status=403)
 
     chore = Chore.objects.get(id=chore_id)
 
@@ -218,7 +222,7 @@ def add_member(request):
     current_member = Member.objects.filter(user=request.user).first()
 
     if not current_member or current_member.role != 'admin':
-        return redirect('dashboard')
+        return render(request, 'core/403.html', status=403)
 
     if request.method == 'POST':
         form = MemberForm(request.POST)
@@ -238,7 +242,7 @@ def edit_member(request, member_id):
     current_member = Member.objects.filter(user=request.user).first()
 
     if not current_member or current_member.role != 'admin':
-        return redirect('dashboard')
+        return render(request, 'core/403.html', status=403)
 
     member = Member.objects.get(id=member_id)
 
@@ -258,7 +262,7 @@ def delete_member(request, member_id):
     current_member = Member.objects.filter(user=request.user).first()
 
     if not current_member or current_member.role != 'admin':
-        return redirect('dashboard')
+        return render(request, 'core/403.html', status=403)
 
     member = Member.objects.get(id=member_id)
 

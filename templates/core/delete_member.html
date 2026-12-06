@@ -5,7 +5,7 @@
     <p>Are you sure you want to delete {{ member.display_name }}?</p>
     <form method="post">
         {% csrf_token %}
-        <button type="submit" class="btn btn-danger">Yes, Delete</button>
-        <a href="{% url 'members' %}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="app-btn">Yes, Delete</button>
+        <a href="{% url 'members' %}" class="app-btn">Cancel</a>
     </form>
 {% endblock %}

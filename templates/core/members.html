@@ -14,7 +14,7 @@
             <p><strong>Role:</strong> {{ current_member.role }}</p>
             <p><strong>Household:</strong> {{ current_member.household.name }}</p>
             <p><strong>Points:</strong> {{ current_member.points }}</p>
-            <a href="#" class="app-btn">Edit Profile</a>
+            <a href="{% url 'profile' %}" class="app-btn">View Profile</a>
 
         </div>
     </div>
