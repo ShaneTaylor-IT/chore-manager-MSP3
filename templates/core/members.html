@@ -14,7 +14,7 @@
             <p><strong>Role:</strong> {{ current_member.role }}</p>
             <p><strong>Household:</strong> {{ current_member.household.name }}</p>
             <p><strong>Points:</strong> {{ current_member.points }}</p>
-            <a href="{% url 'profile' %}" class="app-btn">View Profile</a>
+            <a href="{% url 'profile' %}" class="app-btn btn">View Profile</a>
 
         </div>
     </div>
@@ -25,7 +25,7 @@
 
         {% if current_member.role == 'admin' %}
         <div class="col-auto">
-            <a href="{% url 'add_member' %}" class="app-btn">Add Member</a>
+            <a href="{% url 'add_member' %}" class="app-btn btn">Add Member</a>
         </div>
         {% endif %}
 
@@ -40,8 +40,8 @@
                 <p><strong>Household:</strong> {{ member.household.name }}</p>
                 <p><strong>Points:</strong> {{ member.points }}</p>
                 {% if current_member.role == 'admin' %}
-                <a href="{% url 'edit_member' member.id %}" class="app-btn">Edit</a>
-                <a href="{% url 'delete_member' member.id %}" class="app-btn">Delete</a>
+                <a href="{% url 'edit_member' member.id %}" class="app-btn btn">Edit</a>
+                <a href="{% url 'delete_member' member.id %}" class="app-btn btn">Delete</a>
                 {% endif %}
 
             </div>

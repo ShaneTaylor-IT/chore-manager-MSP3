@@ -30,7 +30,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active fs-3 fw-bold" aria-current="page" href="{% url 'dashboard' %}">Dashboard</a>
+                        <a class="nav-link fs-3" href="{% url 'dashboard' %}">Dashboard</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fs-3" href="{% url 'members' %}">Members</a>
@@ -39,10 +39,13 @@
                         <a class="nav-link fs-3" href="{% url 'chores' %}">Chores</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fs-3" href="{% url 'add_chore' %}">Add Chore</a>
+                        <a class="nav-link fs-3" href="{% url 'schedule' %}">Schedule</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fs-3" href="{% url 'profile' %}">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="app-btn btn nav-link fs-4" href="{% url 'logout' %}">Logout</a>
                     </li>
                 </ul>
             </div>

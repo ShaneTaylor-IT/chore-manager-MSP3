@@ -6,7 +6,7 @@
     <p><strong>{{ chore.title }}</strong></p>
     <form method="post">
         {% csrf_token %}
-        <button type="submit" class="app-btn">Yes, Delete</button>
-        <a href="{% url 'chores' %}" class="app-btn">Cancel</a>
+        <button type="submit" class="app-btn btn">Yes, Delete</button>
+        <a href="{% url 'chores' %}" class="app-btn btn">Cancel</a>
     </form>
 {% endblock %}

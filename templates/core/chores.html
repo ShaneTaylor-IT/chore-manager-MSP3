@@ -11,7 +11,7 @@
         </div>
         {% if current_member.role == 'admin' %}
         <div class="col-auto">
-            <a href="{% url 'add_chore' %}" class="app-btn">Add Chore</a>
+            <a href="{% url 'add_chore' %}" class="app-btn btn">Add Chore</a>
         </div>
         {% endif %}
     </div>
@@ -27,8 +27,8 @@
                 <p><strong>Points:</strong> {{ chore.points }}</p>
                 <p><strong>Due Date:</strong> {{ chore.due_date|date:"d/m/Y" }}</p>
                 {% if current_member.role == 'admin' %}
-                <a href="{% url 'edit_chore' chore.id %}" class="app-btn">Edit</a>
-                <a href="{% url 'delete_chore' chore.id %}" class="app-btn">Delete</a>
+                <a href="{% url 'edit_chore' chore.id %}" class="app-btn btn">Edit</a>
+                <a href="{% url 'delete_chore' chore.id %}" class="app-btn btn">Delete</a>
                 {% endif %}
 
             </div>
