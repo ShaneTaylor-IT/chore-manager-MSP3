@@ -21,7 +21,7 @@
 
      <nav class="navbar navbar-expand-lg fixed-top bg-body-tertiary">
         <div class="container-fluid">
-            <a class="navbar-brand" href="home.html"><img id="logo" src="{% static 'images/logo.png' %}"
+            <a class="navbar-brand" href="{% url 'dashboard' %}"><img id="logo" src="{% static 'images/logo.png' %}"
                     alt="Chore Manager Logo"></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,12 +32,14 @@
                     <li class="nav-item">
                         <a class="nav-link fs-3" href="{% url 'dashboard' %}">Dashboard</a>
                     </li>
+                    {% if current_member.role == 'admin' %}
                     <li class="nav-item">
                         <a class="nav-link fs-3" href="{% url 'members' %}">Members</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link fs-3" href="{% url 'chores' %}">Chores</a>
                     </li>
+                    {% endif %}
                     <li class="nav-item">
                         <a class="nav-link fs-3" href="{% url 'schedule' %}">Schedule</a>
                     </li>
@@ -52,20 +54,6 @@
         </div>
     </nav>
 
-    {% endif %}
-
-    {% if user.is_authenticated %}
-        <div class="container mt-3">
-            <p>Welcome, {{ user.username }}!</p>
-
-            <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
-            <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
-        </div>
-    {% else %}
-        <div class="container mt-3">
-            <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
-            <a href="{% url 'register' %}" class="btn btn-secondary">Register</a>
-        </div>
     {% endif %}
 
     <div class="container app-section">
