@@ -101,11 +101,6 @@ def dashboard(request):
     else:
         outdoor_suitability = 'No'
 
-    print(weather_data)
-    print("Temperature:", temperature)
-    print("Feels Like:", feels_like)
-    print("Condition:", condition)
-
     context = {
         'household_count': household_count,
         'member_count': member_count,
@@ -129,10 +124,8 @@ def dashboard(request):
 @login_required
 def members(request):
     members = Member.objects.exclude(user=request.user)  # Exclude the current user from the list
-    current_member = Member.objects.filter(user=request.user).first()  # Get the current member object for the logged-in user
-    # After checking stack overflow, I found that the best way to get the current member object is to filter the Member model by the logged-in user and then use .first() to get the first result. 
-    # This will return None if no member is found for the logged-in user, which is a safe way to handle this situation. Over the .get() method, which would raise an exception if no member is found.
-    # I chose to use this method after creating a new superuser and while logged in as that super user, I tried to go to the members page with the .get() mothod and got an error message.
+    current_member = Member.objects.filter(user=request.user).first()  
+
     context = {
         'members': members,
         'current_member': current_member

@@ -29,22 +29,39 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    
                     <li class="nav-item">
-                        <a class="nav-link fs-3" href="{% url 'dashboard' %}">Dashboard</a>
-                    </li>
-                    {% if current_member.role == 'admin' %}
-                    <li class="nav-item">
-                        <a class="nav-link fs-3" href="{% url 'members' %}">Members</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link fs-3" href="{% url 'chores' %}">Chores</a>
-                    </li>
-                    {% endif %}
-                    <li class="nav-item">
-                        <a class="nav-link fs-3" href="{% url 'schedule' %}">Schedule</a>
+                        {% with request.resolver_match.url_name as url_name %}
+                        <a class="nav-link fs-3 {% if url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+                        {% endwith %}
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fs-3" href="{% url 'profile' %}">Profile</a>
+                        {% with request.resolver_match.url_name as url_name %}
+                        <a class="nav-link fs-3 {% if url_name == 'schedule' %}active{% endif %}" href="{% url 'schedule' %}">Schedule</a>
+                        {% endwith %}
+                    </li>
+                    <li class="nav-item">
+                        {% with request.resolver_match.url_name as url_name %}
+                        <a class="nav-link fs-3 {% if url_name == 'profile' %}active{% endif %}" href="{% url 'profile' %}">Profile</a>
+                        {% endwith %}
+                    </li>
+                    <li class="nav-item">
+                        {% with request.resolver_match.url_name as url_name %}
+                        <a class="nav-link fs-3 {% if url_name == 'members' %}active
+                        {% elif url_name == 'add_member' %}active
+                        {% elif url_name == 'edit_member' %}active
+                        {% elif url_name == 'delete_member' %}active
+                        {% endif %}" href="{% url 'members' %}">Members</a>
+                        {% endwith %}
+                    </li>
+                    <li class="nav-item">
+                        {% with request.resolver_match.url_name as url_name %}
+                        <a class="nav-link fs-3 {% if url_name == 'chores' %}active
+                        {% elif url_name == 'add_chore' %}active
+                        {% elif url_name == 'edit_chore' %}active
+                        {% elif url_name == 'delete_chore' %}active
+                        {% endif %}" href="{% url 'chores' %}">Chores</a>
+                        {% endwith %}
                     </li>
                     <li class="nav-item">
                         <a class="app-btn btn nav-link fs-4" href="{% url 'logout' %}">Logout</a>
