@@ -9,15 +9,15 @@ from django.contrib.auth.decorators import login_required
 from .models import Household, Member, Chore
 from .forms import ChoreForm, MemberForm
 
-
-
 # Create your views here.
+
 
 def landing_page(request):
     return render(
         request,
-        'core/landing.html',        
+        'core/landing.html',
     )
+
 
 def register(request):
     if request.method == 'POST':
@@ -33,6 +33,7 @@ def register(request):
         'core/registration.html',
         {'form': form}
     )
+
 
 def user_login(request):
     if request.method == 'POST':
@@ -50,9 +51,11 @@ def user_login(request):
         {'form': form}
     )
 
+
 def user_logout(request):
     logout(request)
     return redirect('landing_page')
+
 
 @login_required
 def dashboard(request):
@@ -62,14 +65,13 @@ def dashboard(request):
     chore_count = Chore.objects.count()
 
     weekly_summary = {
-    'Monday': {'assigned': 0, 'completed': 0},
-    'Tuesday': {'assigned': 0, 'completed': 0},
-    'Wednesday': {'assigned': 0, 'completed': 0},
-    'Thursday': {'assigned': 0, 'completed': 0},
-    'Friday': {'assigned': 0, 'completed': 0},
-    'Saturday': {'assigned': 0, 'completed': 0},
-    'Sunday': {'assigned': 0, 'completed': 0}
-}
+        'Monday': {'assigned': 0, 'completed': 0},
+        'Tuesday': {'assigned': 0, 'completed': 0},
+        'Wednesday': {'assigned': 0, 'completed': 0},
+        'Thursday': {'assigned': 0, 'completed': 0},
+        'Friday': {'assigned': 0, 'completed': 0},
+        'Saturday': {'assigned': 0, 'completed': 0},
+        'Sunday': {'assigned': 0, 'completed': 0}}
 
     for chore in Chore.objects.all():
 
@@ -88,7 +90,7 @@ def dashboard(request):
 
     weather_response = requests.get(weather_url)
 
-    weather_data = weather_response.json()    
+    weather_data = weather_response.json()
 
     temperature = weather_data["main"]["temp"]
 
@@ -105,15 +107,15 @@ def dashboard(request):
         'household_count': household_count,
         'member_count': member_count,
         'chore_count': chore_count,
-        'recent_chores': Chore.objects.all()[:5], # Show last 5 chores
+        'recent_chores': Chore.objects.all()[:5],  # Show last 5 chores
         'recent_members': Member.objects.all()[:5],  # Show last 5 members
         'weekly_summary': weekly_summary,
         'current_member': current_member,
 
         'temperature': temperature,
-        'feels_like' : feels_like,
-        'condition' : condition,
-        'outdoor_suitability' : outdoor_suitability,
+        'feels_like': feels_like,
+        'condition': condition,
+        'outdoor_suitability': outdoor_suitability,
     }
     return render(
         request,
@@ -121,10 +123,11 @@ def dashboard(request):
         context
     )
 
+
 @login_required
 def members(request):
-    members = Member.objects.exclude(user=request.user)  # Exclude the current user from the list
-    current_member = Member.objects.filter(user=request.user).first()  
+    members = Member.objects.exclude(user=request.user)
+    current_member = Member.objects.filter(user=request.user).first()
 
     context = {
         'members': members,
@@ -136,6 +139,7 @@ def members(request):
         context
     )
 
+
 @login_required
 def chores(request):
     chores = Chore.objects.all()
@@ -144,13 +148,14 @@ def chores(request):
 
     context = {
         'chores': chores,
-        'current_member' : current_member,
+        'current_member': current_member,
     }
     return render(
         request,
         'core/chores.html',
         context
     )
+
 
 @login_required
 def add_chore(request):
@@ -159,7 +164,7 @@ def add_chore(request):
 
     if not current_member or current_member.role != 'admin':
         return render(request, 'core/403.html', status=403)
-    
+
     if request.method == 'POST':
         form = ChoreForm(request.POST)
         if form.is_valid():
@@ -172,6 +177,7 @@ def add_chore(request):
         'core/add_chore.html',
         {'form': form}
     )
+
 
 @login_required
 def edit_chore(request, chore_id):
@@ -191,7 +197,9 @@ def edit_chore(request, chore_id):
     else:
         form = ChoreForm(instance=chore)
 
-    return render(request, "core/edit_chore.html", {'form': form, 'chore': chore})
+    return render(request, "core/edit_chore.html",
+                  {'form': form, 'chore': chore})
+
 
 @login_required
 def delete_chore(request, chore_id):
@@ -208,6 +216,7 @@ def delete_chore(request, chore_id):
         return redirect('chores')
 
     return render(request, "core/delete_chore.html", {'chore': chore})
+
 
 @login_required
 def add_member(request):
@@ -229,6 +238,7 @@ def add_member(request):
         request, "core/add_member.html", {'form': form}
     )
 
+
 @login_required
 def edit_member(request, member_id):
 
@@ -247,7 +257,9 @@ def edit_member(request, member_id):
     else:
         form = MemberForm(instance=member)
 
-    return render(request, "core/edit_member.html", {'form': form, 'member': member})
+    return render(request, "core/edit_member.html",
+                  {'form': form, 'member': member})
+
 
 @login_required
 def delete_member(request, member_id):
@@ -265,6 +277,7 @@ def delete_member(request, member_id):
 
     return render(request, "core/delete_member.html", {'member': member})
 
+
 @login_required
 def schedule(request):
 
@@ -272,13 +285,13 @@ def schedule(request):
     selected_member = request.GET.get('member')
 
     weekly_schedule = {
-        'Monday' : [],
-        'Tuesday' : [],
-        'Wednesday' : [],
-        'Thursday' : [],
-        'Friday' : [],
-        'Saturday' : [],
-        'Sunday' : [],
+        'Monday': [],
+        'Tuesday': [],
+        'Wednesday': [],
+        'Thursday': [],
+        'Friday': [],
+        'Saturday': [],
+        'Sunday': [],
     }
 
     chores = Chore.objects.all().order_by('due_date')
@@ -293,7 +306,8 @@ def schedule(request):
     total_chores = Chore.objects.count()
     completed_chores = Chore.objects.filter(completed=True).count()
     pending_chores = Chore.objects.filter(completed=False).count()
-    overdue_chores = Chore.objects.filter(completed=False, due_date__lt=date.today()).count()
+    overdue_chores = Chore.objects.filter(completed=False,
+                                          due_date__lt=date.today()).count()
 
     context = {
         'weekly_schedule': weekly_schedule,
@@ -304,13 +318,13 @@ def schedule(request):
         'members': members,
     }
 
-    return render(request,'core/schedule.html',context)
+    return render(request, 'core/schedule.html', context)
 
 
 @login_required
 def complete_chore(request, chore_id):
 
-    chore = Chore.objects.get (id=chore_id)
+    chore = Chore.objects.get(id=chore_id)
 
     chore.completed = True
     chore.save()
@@ -326,15 +340,17 @@ def profile(request):
     chore_count = Chore.objects.count()
 
     context = {
-        'household' : household,
-        'member_count' : member_count,
-        'chore_count' : chore_count,
+        'household': household,
+        'member_count': member_count,
+        'chore_count': chore_count,
     }
 
     return render(request, 'core/profile.html', context)
 
+
 def custom_404(request, exception):
     return render(request, 'core/404.html', status=404)
+
 
 def custom_403(request):
     return render(request, 'core/403.html', status=403)

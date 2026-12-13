@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 
 # Create your models here.
 
+
 class Household(models.Model):
 
     name = models.CharField(max_length=100)
@@ -16,6 +17,7 @@ class Household(models.Model):
     def __str__(self):
         return self.name
 
+
 class Member(models.Model):
 
     ROLE_CHOICES = [
@@ -25,11 +27,13 @@ class Member(models.Model):
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
 
-    household = models.ForeignKey(Household, on_delete=models.CASCADE)
+    household = models.ForeignKey(Household,
+                                  on_delete=models.CASCADE)
 
     display_name = models.CharField(max_length=100)
 
-    role = models.CharField(max_length=20, choices=ROLE_CHOICES,default="member")
+    role = models.CharField(max_length=20,
+                            choices=ROLE_CHOICES, default="member")
 
     avatar_colour = models.CharField(max_length=20, default="blue")
 
@@ -39,6 +43,7 @@ class Member(models.Model):
 
     def __str__(self):
         return self.display_name
+
 
 class Chore(models.Model):
 
@@ -69,7 +74,8 @@ class Chore(models.Model):
 
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
 
-    priority = models.CharField(max_length=20, choices=PRIORITY_CHOICES, default='medium')
+    priority = models.CharField(max_length=20,
+                                choices=PRIORITY_CHOICES, default='medium')
 
     points = models.PositiveIntegerField(default=10)
 
@@ -81,4 +87,3 @@ class Chore(models.Model):
 
     def __str__(self):
         return self.title
-    
