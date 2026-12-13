@@ -8,6 +8,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from .models import Household, Member, Chore
 from .forms import ChoreForm, MemberForm
+from django.conf import settings
 
 # Create your views here.
 
@@ -84,9 +85,10 @@ def dashboard(request):
 
     current_member = Member.objects.filter(user=request.user).first()
 
-    api_key = "6a6a8b67e821d86b020f0bf50abf4365"
+    api_key = settings.WEATHER_API_KEY
 
-    weather_url = (f"https://api.openweathermap.org/data/2.5/weather" f"?q=Oldham&appid={api_key}&units=metric")
+    weather_url = (f"https://api.openweathermap.org/data/2.5/weather" 
+                   f"?q=Oldham&appid={api_key}&units=metric")
 
     weather_response = requests.get(weather_url)
 
