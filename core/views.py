@@ -87,7 +87,7 @@ def dashboard(request):
 
     api_key = settings.WEATHER_API_KEY
 
-    weather_url = (f"https://api.openweathermap.org/data/2.5/weather" 
+    weather_url = (f"https://api.openweathermap.org/data/2.5/weather"
                    f"?q=Oldham&appid={api_key}&units=metric")
 
     weather_response = requests.get(weather_url)
